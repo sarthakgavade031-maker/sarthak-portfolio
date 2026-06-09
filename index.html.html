@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sarthak Gavade — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#06060e;
+  --surface:#0e0e1a;
+  --card:#111120;
+  --border:#1c1c30;
+  --accent:#7c6af7;
+  --accent2:#e879f9;
+  --green:#4ade80;
+  --text:#e2e2f0;
+  --muted:#6060a0;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
+
+/* CANVAS BACKGROUND */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.4;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 60px;
+  background:rgba(6,6,14,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  animation:slideDown 0.8s ease;
+}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.nav-logo{font-family:'DM Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:0.1em;}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;transition:color 0.2s;letter-spacing:0.05em;}
+.nav-links a:hover{color:var(--accent);}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;margin-left:4px;display:inline-block;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 80px 80px;
+  position:relative;z-index:1;
+}
+.hero-inner{display:grid;grid-template-columns:1fr auto;gap:80px;align-items:center;width:100%;max-width:1200px;margin:0 auto;}
+.hero-left{}
+.hero-eyebrow{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:20px;display:flex;align-items:center;gap:10px;
+  animation:fadeUp 0.8s ease 0.2s both;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--accent);}
+.hero-name{
+  font-size:clamp(56px,8vw,100px);font-weight:700;
+  line-height:0.95;letter-spacing:-0.04em;
+  margin-bottom:16px;
+  animation:fadeUp 0.8s ease 0.4s both;
+}
+.grad{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:17px;color:var(--muted);max-width:520px;
+  line-height:1.8;margin-bottom:40px;
+  animation:fadeUp 0.8s ease 0.6s both;
+}
+.hero-sub span{color:var(--text);}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.8s both;}
+.btn{padding:12px 26px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:all 0.25s;display:inline-block;}
+.btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent);}
+.btn-primary:hover{background:#6a57e8;transform:translateY(-3px);box-shadow:0 10px 40px rgba(124,106,247,0.3);}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);}
+
+/* PHOTO */
+.hero-photo{animation:fadeUp 0.8s ease 0.5s both;position:relative;}
+.photo-wrap{
+  width:260px;height:300px;border-radius:20px;overflow:hidden;
+  border:2px solid var(--border);position:relative;
+  box-shadow:0 40px 80px rgba(124,106,247,0.15);
+}
+#profile-avatar{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1a3e,#2a1a4e);font-size:80px;font-weight:700;color:transparent;background-clip:text;-webkit-background-clip:text;background-image:linear-gradient(135deg,#7c6af7,#e879f9);font-family:"Space Grotesk",sans-serif;letter-spacing:-0.04em;}
+.photo-badge{
+  position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  background:var(--card);border:1px solid var(--border);
+  padding:6px 16px;border-radius:20px;
+  font-size:12px;font-family:'DM Mono',monospace;color:var(--accent);
+  white-space:nowrap;
+}
+.photo-glow{
+  position:absolute;inset:-2px;border-radius:22px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  z-index:-1;opacity:0.3;filter:blur(20px);
+}
+
+@keyframes fadeUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+/* SECTIONS */
+section{position:relative;z-index:1;padding:96px 80px;}
+.container{max-width:1200px;margin:0 auto;}
+.sec-label{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.sec-label::after{content:'';width:32px;height:1px;background:var(--accent);opacity:0.5;}
+h2{font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-0.02em;margin-bottom:48px;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;transition:border-color 0.2s,transform 0.2s;}
+.stat:hover{border-color:var(--accent);transform:translateY(-4px);}
+.stat-n{font-size:36px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-l{font-size:12px;color:var(--muted);margin-top:4px;}
+
+/* ABOUT GRID */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.about-text p{color:var(--muted);font-size:16px;line-height:1.9;margin-bottom:18px;}
+.about-text p span{color:var(--text);}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;}
+.project-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:32px;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  opacity:0;transition:opacity 0.3s;
+}
+.project-card:hover{border-color:rgba(124,106,247,0.4);transform:translateY(-6px);box-shadow:0 20px 60px rgba(124,106,247,0.12);}
+.project-card:hover::before{opacity:1;}
+.proj-badge{display:inline-block;background:rgba(124,106,247,0.12);border:1px solid rgba(124,106,247,0.25);color:var(--accent);font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:14px;}
+.proj-emoji{font-size:28px;margin-bottom:14px;display:block;}
+.proj-title{font-size:18px;font-weight:600;margin-bottom:10px;}
+.proj-desc{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:20px;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:11px;font-family:'DM Mono',monospace;padding:4px 10px;border-radius:4px;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+.skill-group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color 0.2s;}
+.skill-group:hover{border-color:var(--accent);}
+.sg-title{font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:14px;letter-spacing:0.05em;}
+.pills{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:13px;padding:6px 14px;border-radius:6px;}
+
+/* CONTACT */
+.contact-section{background:var(--surface);border-top:1px solid var(--border);text-align:center;}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:32px;}
+.clink{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);text-decoration:none;
+  padding:12px 24px;border-radius:10px;font-size:14px;
+  transition:all 0.25s;
+}
+.clink:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 30px rgba(124,106,247,0.15);}
+.avail{display:inline-flex;align-items:center;gap:8px;background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.2);color:var(--green);font-size:12px;padding:6px 16px;border-radius:20px;margin-top:28px;font-family:'DM Mono',monospace;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* DIVIDER */
+hr.div{border:none;border-top:1px solid var(--border);margin:0 80px;}
+
+@media(max-width:900px){
+  .hero{padding:100px 24px 60px;}
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-photo{display:flex;justify-content:center;}
+  section{padding:64px 24px;}
+  hr.div{margin:0 24px;}
+  nav{padding:14px 24px;}
+  .nav-links{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <div class="nav-logo">sarthak.dev <span class="nav-dot"></span></div>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#projects">projects</a>
+    <a href="#skills">skills</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Available · Bangalore, India</div>
+      <div class="hero-name">
+        Sarthak<br><span class="grad">Gavade</span>
+      </div>
+      <p class="hero-sub">
+        <span>18-year-old independent researcher & entrepreneur</span> building at the intersection of AI, education, and human cognition. 11 ventures. No limits.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="https://github.com/sarthakgavade031-maker" target="_blank" class="btn btn-outline">GitHub →</a>
+        <a href="mailto:sarthakgavade10@gmail.com" class="btn btn-outline">Email ✉</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div style="position:relative;">
+        <div class="photo-glow"></div>
+        <div class="photo-wrap">
+          <div id="profile-avatar"></div>
+        </div>
+        <div class="photo-badge">🚀 Open to Internships</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+  <div class="sec-label">Who I Am</div>
+  <h2>Builder. Researcher. Explorer.</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm an <span>18-year-old self-directed researcher and entrepreneur</span> based in Bangalore, India. I don't wait for a classroom — I build, break, and learn.</p>
+      <p>My work spans <span>AI/ML, full-stack development, cybersecurity, and cognitive science</span>. Currently building GenAI Kids — a free multilingual AI education platform for Indian children aged 6–16, targeting the WSA Young Innovators Award 2026.</p>
+      <p>My 15-year entrepreneurial vision — the <span>Aradhya Sarvasva Guru ecosystem</span> — spans 11 ventures from AI and robotics to space tech and cybersecurity.</p>
+      <p>Deepest motivation: <span>technology for the children who need it most.</span></p>
+    </div>
+    <div class="stats-row" style="grid-template-columns:1fr 1fr;margin-top:0;">
+      <div class="stat"><div class="stat-n">11</div><div class="stat-l">Ventures</div></div>
+      <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Hackathons</div></div>
+      <div class="stat"><div class="stat-n">18</div><div class="stat-l">Years old</div></div>
+      <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Curiosity</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="div"/>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+  <div class="sec-label">What I've Built</div>
+  <h2>Featured Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="proj-badge">🏆 WSA Young Innovators 2026</div>
+      <span class="proj-emoji">🧒</span>
+      <div class="proj-title">GenAI Kids</div>
+      <div class="proj-desc">Free multilingual AI education platform for Indian children aged 6–16 in Hindi, Marathi, and English. 30 lessons, 150 questions, gamification, Google OAuth, Firebase cloud sync.</div>
+      <div class="tags">
+        <span class="tag">React + Vite</span><span class="tag">Firebase</span><span class="tag">Anthropic API</span><span class="tag">Google OAuth</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-badge">⚡ Hack2Skill — Redrob AI</div>
+      <span class="proj-emoji">🤖</span>
+      <div class="proj-title">AI Recruiter Pipeline</div>
+      <div class="proj-desc">CPU-only candidate ranking pipeline for the Redrob AI challenge. Processes resumes and ranks candidates using NLP — zero GPU required. Deployed on GitHub.</div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">ML</span><span class="tag">CPU-only</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-badge">🧠 20-Year Research Project</div>
+      <span class="proj-emoji">🧬</span>
+      <div class="proj-title">AatmaNet</div>
+      <div class="proj-desc">Designing a Human Artificial Active Brain integrating neuroscience, Vedanta, and AI across a 6-layer cognitive architecture: perception, memory, reasoning, meta-cognition, ethics, creativity.</div>
+      <div class="tags">
+        <span class="tag">Neuroscience</span><span class="tag">AI Architecture</span><span class="tag">Vedanta</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-badge">🎮 Game Studio</div>
+      <span class="proj-emoji">⚔️</span>
+      <div class="proj-title">Aradhya: Chronicles of Yugas</div>
+      <div class="proj-desc">Cinematic third-person adventure game spanning all four Yugas. 2,000+ missions, dual protagonists Aryan (logic) and Meera (intuition), built in Unity + C# + Blender.</div>
+      <div class="tags">
+        <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Blender</span><span class="tag">Firebase</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-badge">🔒 Offensive Security</div>
+      <span class="proj-emoji">🛡️</span>
+      <div class="proj-title">Aradhya Cyber Centre</div>
+      <div class="proj-desc">Vision: India's first world-class offensive cybersecurity institution. Currently on path: eJPT → CEH → OSCP → OSCE3. Expertise in pen testing, OSINT, and red teaming.</div>
+      <div class="tags">
+        <span class="tag">Pen Testing</span><span class="tag">OSINT</span><span class="tag">CEH</span><span class="tag">Red Team</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-badge">📚 Hack2Skill — Ideathon</div>
+      <span class="proj-emoji">💡</span>
+      <div class="proj-title">GenAI Kids Pitch Deck</div>
+      <div class="proj-desc">Full pitch presentation for Hack2Skill Ideathon Track 3 — problem statement, solution architecture, market opportunity, and roadmap for AI-powered children's education in India.</div>
+      <div class="tags">
+        <span class="tag">EdTech</span><span class="tag">GenAI</span><span class="tag">India</span><span class="tag">Multilingual</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<hr class="div"/>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+  <div class="sec-label">Tech Stack</div>
+  <h2>Skills & Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-group reveal"><div class="sg-title">// Frontend</div><div class="pills"><span class="pill">React</span><span class="pill">Vite</span><span class="pill">JavaScript</span><span class="pill">TypeScript</span><span class="pill">HTML/CSS</span></div></div>
+    <div class="skill-group reveal"><div class="sg-title">// Backend & DB</div><div class="pills"><span class="pill">Node.js</span><span class="pill">Firebase</span><span class="pill">Firestore</span><span class="pill">MongoDB</span><span class="pill">FastAPI</span></div></div>
+    <div class="skill-group reveal"><div class="sg-title">// AI / ML</div><div class="pills"><span class="pill">Python</span><span class="pill">LangChain</span><span class="pill">Anthropic API</span><span class="pill">NLP</span><span class="pill">RAG</span></div></div>
+    <div class="skill-group reveal"><div class="sg-title">// Cybersecurity</div><div class="pills"><span class="pill">OSINT</span><span class="pill">Shodan</span><span class="pill">Kali Linux</span><span class="pill">Pen Testing</span></div></div>
+    <div class="skill-group reveal"><div class="sg-title">// Dev Tools</div><div class="pills"><span class="pill">Git/GitHub</span><span class="pill">Vercel</span><span class="pill">Notion</span><span class="pill">Unity</span><span class="pill">Blender</span></div></div>
+    <div class="skill-group reveal"><div class="sg-title">// Research</div><div class="pills"><span class="pill">Neuroscience</span><span class="pill">Cognitive Science</span><span class="pill">Philosophy</span><span class="pill">Vedanta</span></div></div>
+  </div>
+</div>
+</section>
+
+<hr class="div"/>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+<div class="container">
+  <div class="sec-label" style="justify-content:center;">Get In Touch</div>
+  <h2>Let's Build Something</h2>
+  <p style="color:var(--muted);max-width:480px;margin:0 auto;font-size:16px;line-height:1.8;">
+    Open to internships, collaborations, and conversations about AI, education, and technology that matters.
+  </p>
+  <div class="avail"><span class="nav-dot"></span> Available immediately · Bangalore</div>
+  <div class="contact-links">
+    <a href="https://github.com/sarthakgavade031-maker" target="_blank" class="clink">⬡ GitHub</a>
+    <a href="mailto:sarthakgavade10@gmail.com" class="clink">✉ sarthakgavade10@gmail.com</a>
+    <a href="https://www.linkedin.com/in/sarthak-gavade" target="_blank" class="clink">◈ LinkedIn</a>
+  </div>
+  <p style="color:var(--muted);font-size:12px;margin-top:48px;font-family:'DM Mono',monospace;">
+    © 2026 Sarthak Gavade · Built with passion
+  </p>
+</div>
+</section>
+
+<script>
+// No photo - using initials avatar
+
+// Animated particle canvas
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+class Particle{
+  constructor(){
+    this.x=Math.random()*canvas.width;
+    this.y=Math.random()*canvas.height;
+    this.vx=(Math.random()-0.5)*0.3;
+    this.vy=(Math.random()-0.5)*0.3;
+    this.r=Math.random()*1.5+0.5;
+    this.alpha=Math.random()*0.5+0.1;
+    this.color=Math.random()>0.5?'124,106,247':'232,121,249';
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;
+    if(this.x<0||this.x>canvas.width)this.vx*=-1;
+    if(this.y<0||this.y>canvas.height)this.vy*=-1;
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${this.color},${this.alpha})`;
+    ctx.fill();
+  }
+}
+for(let i=0;i<120;i++)particles.push(new Particle());
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{p.update();p.draw();});
+  // Draw connections
+  particles.forEach((a,i)=>{
+    particles.slice(i+1).forEach(b=>{
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<120){
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(124,106,247,${0.08*(1-d/120)})`;
+        ctx.lineWidth=0.5;ctx.stroke();
+      }
+    });
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
